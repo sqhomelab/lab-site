@@ -6,9 +6,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>— homelab ops</title>
+  <title>Shadeh — Infrastructure Lab</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;1,9..144,200&family=DM+Sans:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,400;1,9..144,200&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -31,12 +31,14 @@
       --red: #f05050;
       --red-dim: rgba(240,80,80,0.1);
       --mono: 'JetBrains Mono', monospace;
+      --display: 'Space Grotesk', sans-serif;
+      --serif: 'Fraunces', serif;
     }
 
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'DM Sans', sans-serif;
+      font-family: var(--display);
       background: var(--sand);
       color: var(--text);
       min-height: 100vh;
@@ -49,25 +51,9 @@
       position: fixed;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
-      opacity: 0.03;
+      opacity: 0.022;
       pointer-events: none;
       z-index: 9999;
-    }
-
-    /* scan lines */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background: repeating-linear-gradient(
-        0deg,
-        transparent,
-        transparent 2px,
-        rgba(0,0,0,0.03) 2px,
-        rgba(0,0,0,0.03) 4px
-      );
-      pointer-events: none;
-      z-index: 9998;
     }
 
     /* ── Header ── */
@@ -75,8 +61,8 @@
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(6,20,26,0.85);
-      backdrop-filter: blur(12px);
+      background: rgba(6,20,26,0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(18,176,197,0.12);
       padding: 0 2rem;
       height: 56px;
@@ -92,8 +78,9 @@
     }
 
     .site-id {
-      font-family: var(--mono);
-      font-size: 0.8rem;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.88rem;
       color: var(--teal-lt);
       display: flex;
       align-items: center;
@@ -165,15 +152,15 @@
     .hero-eyebrow span { color: var(--text-lt); }
 
     .lab-title {
-      font-family: 'Fraunces', serif;
-      font-weight: 200;
-      font-size: clamp(2.5rem, 6vw, 5rem);
-      line-height: 1.05;
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.5vw, 4.5rem);
+      line-height: 1.06;
       letter-spacing: -0.03em;
       margin-bottom: 1rem;
     }
     .lab-title em {
-      font-style: italic;
+      font-style: normal;
       color: var(--teal-lt);
       position: relative;
     }
@@ -182,16 +169,17 @@
       position: absolute;
       inset: 0;
       filter: blur(20px);
-      opacity: 0.4;
+      opacity: 0.35;
       z-index: -1;
+      color: var(--teal-lt);
     }
 
     .lab-sub {
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--text-mid);
       font-weight: 300;
-      max-width: 560px;
-      line-height: 1.7;
+      max-width: 580px;
+      line-height: 1.75;
       margin-bottom: 2.5rem;
     }
 
@@ -225,13 +213,60 @@
       color: var(--text-lt);
       letter-spacing: 0.08em;
       text-transform: uppercase;
+      font-family: var(--mono);
+    }
+
+    /* ── Credentials strip ── */
+    .creds-strip {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 2.5rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .cred-card {
+      background: var(--surface);
+      border: 1px solid rgba(18,176,197,0.1);
+      border-radius: 12px;
+      padding: 1.3rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: border-color 0.3s;
+    }
+    .cred-card:hover { border-color: rgba(18,176,197,0.28); }
+    .cred-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .cred-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text);
+      margin-bottom: 0.2rem;
+      line-height: 1.3;
+    }
+    .cred-issuer {
+      font-family: var(--mono);
+      font-size: 0.6rem;
+      color: var(--teal);
+      margin-bottom: 0.3rem;
+    }
+    .cred-desc {
+      font-size: 0.74rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      line-height: 1.55;
     }
 
     /* ── Main grid ── */
     .lab-body {
       max-width: 1100px;
       margin: 0 auto;
-      padding: 3rem 2rem 5rem;
+      padding: 1rem 2rem 5rem;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
@@ -240,6 +275,7 @@
     @media (max-width: 768px) {
       .lab-body { grid-template-columns: 1fr; }
       .full-width { grid-column: 1; }
+      .creds-strip { grid-template-columns: 1fr 1fr; }
     }
 
     .full-width { grid-column: 1 / -1; }
@@ -253,11 +289,12 @@
     }
     .section-head h2 {
       font-family: var(--mono);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 500;
       letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--teal);
+      white-space: nowrap;
     }
     .section-line {
       flex: 1;
@@ -290,7 +327,7 @@
     }
     .svc-table th {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--text-lt);
@@ -307,19 +344,19 @@
     .svc-table tr:hover td { background: rgba(18,176,197,0.03); }
 
     .svc-name {
-      font-family: var(--mono);
-      font-size: 0.8rem;
+      font-family: var(--display);
+      font-size: 0.82rem;
       color: var(--text);
-      font-weight: 400;
+      font-weight: 500;
     }
     .svc-host {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--text-lt);
     }
     .svc-desc {
       color: var(--text-mid);
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 300;
     }
 
@@ -329,7 +366,7 @@
       align-items: center;
       gap: 0.35rem;
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       white-space: nowrap;
     }
     .status::before {
@@ -360,7 +397,9 @@
       border-radius: 10px;
       padding: 1.2rem;
       position: relative;
+      transition: border-color 0.3s, transform 0.3s;
     }
+    .node-card:hover { border-color: rgba(18,176,197,0.25); transform: translateY(-2px); }
     .node-card.incoming {
       border-color: rgba(240,165,0,0.2);
       background: rgba(240,165,0,0.04);
@@ -372,21 +411,21 @@
     }
 
     .node-name {
-      font-family: var(--mono);
-      font-size: 0.8rem;
+      font-family: var(--display);
+      font-size: 0.92rem;
       color: var(--teal-lt);
-      margin-bottom: 0.3rem;
-      font-weight: 500;
+      margin-bottom: 0.25rem;
+      font-weight: 600;
     }
     .node-role {
-      font-size: 0.72rem;
+      font-size: 0.74rem;
       color: var(--text-mid);
       margin-bottom: 0.8rem;
       font-weight: 300;
     }
     .node-spec {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--text-lt);
       line-height: 1.8;
     }
@@ -398,7 +437,7 @@
       position: absolute;
       top: 0.8rem; right: 0.8rem;
       font-family: var(--mono);
-      font-size: 0.6rem;
+      font-size: 0.58rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       padding: 2px 8px;
@@ -442,15 +481,15 @@
 
     .tl-date {
       font-family: var(--mono);
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       color: var(--text-lt);
       letter-spacing: 0.06em;
       margin-bottom: 0.3rem;
     }
     .tl-title {
-      font-family: 'Fraunces', serif;
-      font-weight: 400;
-      font-size: 0.95rem;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.9rem;
       color: var(--text);
       margin-bottom: 0.4rem;
     }
@@ -462,7 +501,7 @@
     }
     .tl-body code {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       color: var(--teal-lt);
       background: rgba(93,212,232,0.08);
       padding: 1px 5px;
@@ -477,7 +516,7 @@
     }
     .pill {
       font-family: var(--mono);
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       padding: 4px 10px;
       border-radius: 6px;
       background: var(--surface-2);
@@ -499,7 +538,7 @@
     }
     .chain-node {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       padding: 0.4rem 0.8rem;
       background: var(--surface-2);
       border: 1px solid rgba(18,176,197,0.12);
@@ -523,18 +562,88 @@
       gap: 0.8rem;
       align-items: flex-start;
     }
-    .warn-icon {
-      font-size: 0.9rem;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
+    .warn-icon { font-size: 0.9rem; flex-shrink: 0; margin-top: 1px; }
     .warn-text {
       font-family: var(--mono);
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       color: var(--amber);
       line-height: 1.6;
     }
     .warn-text strong { color: #ffd080; }
+
+    /* ── CTA ── */
+    .cta-bar {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 2rem 3rem;
+    }
+    .cta-inner {
+      background: var(--surface);
+      border: 1px solid rgba(18,176,197,0.15);
+      border-radius: 16px;
+      padding: 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-inner::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(18,176,197,0.4), transparent);
+    }
+    .cta-text h3 {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.4rem;
+    }
+    .cta-text p {
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      font-weight: 300;
+      max-width: 460px;
+      line-height: 1.65;
+    }
+    .cta-buttons {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .btn-primary {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--sand);
+      background: var(--teal);
+      padding: 0.7rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, box-shadow 0.2s, transform 0.15s;
+      box-shadow: 0 0 22px rgba(18,176,197,0.3);
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--teal-lt); box-shadow: 0 0 36px rgba(93,212,232,0.45); transform: translateY(-1px); }
+    .btn-secondary {
+      font-family: var(--display);
+      font-weight: 500;
+      font-size: 0.88rem;
+      color: var(--text-mid);
+      background: transparent;
+      padding: 0.7rem 1.4rem;
+      border-radius: 8px;
+      border: 1px solid rgba(18,176,197,0.25);
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-secondary:hover { border-color: rgba(18,176,197,0.5); color: var(--teal-lt); transform: translateY(-1px); }
 
     /* ── Footer ── */
     footer {
@@ -553,10 +662,7 @@
       font-size: 0.68rem;
       color: var(--text-lt);
     }
-    .footer-left a {
-      color: var(--teal-lt);
-      text-decoration: none;
-    }
+    .footer-left a { color: var(--teal-lt); text-decoration: none; }
     .footer-left a:hover { text-decoration: underline; }
     .footer-right {
       font-family: var(--mono);
@@ -570,9 +676,7 @@
       transform: translateY(12px);
       animation: rise 0.5s ease forwards;
     }
-    @keyframes rise {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes rise { to { opacity: 1; transform: translateY(0); } }
     .fade-in:nth-child(1) { animation-delay: 0.05s; }
     .fade-in:nth-child(2) { animation-delay: 0.1s; }
     .fade-in:nth-child(3) { animation-delay: 0.15s; }
@@ -587,9 +691,11 @@
       .stat { border-right: none; border-bottom: 1px solid rgba(18,176,197,0.1); }
       .stat:last-child { border-bottom: none; }
       .lab-hero { padding: 2.5rem 1.2rem 2rem; }
-      .lab-body { padding: 2rem 1.2rem 4rem; }
+      .lab-body { padding: 1rem 1.2rem 4rem; }
+      .cta-bar { padding: 0 1.2rem 3rem; }
       header { padding: 0 1.2rem; }
       .header-right { display: none; }
+      .creds-strip { grid-template-columns: 1fr; padding: 0 1.2rem 2rem; }
     }
   </style>
 </head>
@@ -606,14 +712,15 @@
   </div>
 </header>
 
+<!-- HERO -->
 <div class="lab-hero">
-  <p class="hero-eyebrow">// <span>infrastructure ops log —</span> T&amp;T homelab</p>
-  <h1 class="lab-title">Self-hosted.<br /><em data-text="No excuses.">No excuses.</em></h1>
-  <p class="lab-sub">Running production-grade services from a 2015 laptop in Port of Spain. Two-node Proxmox cluster inbound. This is the ops log — unfiltered.</p>
+  <p class="hero-eyebrow">// <span>infrastructure ops —</span> Port of Spain, T&amp;T</p>
+  <h1 class="lab-title">Production infra.<br /><em data-text="Self-managed.">Self-managed.</em></h1>
+  <p class="lab-sub">Self-taught infrastructure engineer running a multi-node homelab stack across bare metal and cloud. Built from first principles — every service documented, every backup tested, every failure learned from.</p>
 
   <div class="stat-strip">
     <div class="stat">
-      <span class="stat-val">9</span>
+      <span class="stat-val">9+</span>
       <span class="stat-lbl">Services live</span>
     </div>
     <div class="stat">
@@ -621,8 +728,8 @@
       <span class="stat-lbl">Media under mgmt</span>
     </div>
     <div class="stat">
-      <span class="stat-val">B2</span>
-      <span class="stat-lbl">Off-site backup</span>
+      <span class="stat-val">3-2-1</span>
+      <span class="stat-lbl">Backup strategy</span>
     </div>
     <div class="stat">
       <span class="stat-val">~06/21</span>
@@ -631,6 +738,43 @@
   </div>
 </div>
 
+<!-- CREDENTIALS -->
+<div class="creds-strip">
+  <div class="cred-card">
+    <div class="cred-icon">🛠️</div>
+    <div>
+      <div class="cred-title">Infrastructure Engineer</div>
+      <div class="cred-issuer">5+ years · self-taught</div>
+      <div class="cred-desc">Docker, Proxmox, Traefik, Cloudflare, Linux hardening, backup pipelines — built from first principles.</div>
+    </div>
+  </div>
+  <div class="cred-card">
+    <div class="cred-icon">🔒</div>
+    <div>
+      <div class="cred-title">Google Cybersecurity Certificate</div>
+      <div class="cred-issuer">Google · Coursera</div>
+      <div class="cred-desc">Threat detection, SIEM, incident response — applied daily across the homelab stack.</div>
+    </div>
+  </div>
+  <div class="cred-card">
+    <div class="cred-icon">🎓</div>
+    <div>
+      <div class="cred-title">Google Project Management Certificate</div>
+      <div class="cred-issuer">Google · Coursera</div>
+      <div class="cred-desc">Agile and Scrum methodologies applied to real infrastructure migrations and client projects.</div>
+    </div>
+  </div>
+  <div class="cred-card">
+    <div class="cred-icon">🌍</div>
+    <div>
+      <div class="cred-title">MSP Practice — shadeh.dev</div>
+      <div class="cred-issuer">Caribbean SMB focus · active</div>
+      <div class="cred-desc">Custom websites, domains, business email, and infrastructure for Caribbean small businesses.</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN BODY -->
 <div class="lab-body">
 
   <!-- NODE INVENTORY -->
@@ -662,8 +806,8 @@
           <strong>CPU</strong> 2 vCPU shared<br />
           <strong>RAM</strong> 1GB<br />
           <strong>OS</strong> Debian 12<br />
-          <strong>Role</strong> Vaultwarden, public ingress<br />
-          <strong>Network</strong> GCP VPC + Tailscale
+          <strong>Role</strong> Vaultwarden, Actual Budget<br />
+          <strong>Network</strong> GCP VPC + CF Tunnel + Tailscale
         </div>
       </div>
 
@@ -675,7 +819,7 @@
           <strong>CPU</strong> i5-9500 (6c/6t)<br />
           <strong>RAM</strong> 16GB DDR4<br />
           <strong>Storage</strong> 256GB SSD<br />
-          <strong>Role</strong> Proxmox primary: Immich, OpenCloud, Vaultwarden, Traefik, Postgres
+          <strong>Role</strong> Proxmox primary: Immich, Vaultwarden, Traefik, Postgres
         </div>
       </div>
 
@@ -686,18 +830,18 @@
         <div class="node-spec">
           <strong>CPU</strong> i5-8500 (6c/6t)<br />
           <strong>RAM</strong> 8GB DDR4<br />
-          <strong>Storage</strong> TBD<br />
-          <strong>Role</strong> Proxmox secondary: HAOS VM, Zigbee, Frigate
+          <strong>Role</strong> HAOS VM, Zigbee, Frigate NVR
         </div>
       </div>
 
       <div class="node-card">
         <span class="node-badge live">live</span>
         <div class="node-name">auxlab</div>
-        <div class="node-role">Aux node — GCP</div>
+        <div class="node-role">Observability — GCP e2-micro</div>
         <div class="node-spec">
-          <strong>Role</strong> Monitoring, overflow<br />
-          <strong>Stack</strong> Prometheus, Grafana, Uptime Kuma
+          <strong>Role</strong> Monitoring, alerting<br />
+          <strong>Stack</strong> Prometheus, Grafana, Uptime Kuma<br />
+          <strong>Network</strong> Tailscale mesh
         </div>
       </div>
 
@@ -707,7 +851,7 @@
         <div class="node-role">Decommissioned 06/04/2026</div>
         <div class="node-spec">
           <strong>Migrated</strong> Immich → homelab<br />
-          <strong>Status</strong> VM, disks, IP — gone
+          <strong>Status</strong> VM, disks, IP — deleted
         </div>
       </div>
 
@@ -733,29 +877,36 @@
         </thead>
         <tbody>
           <tr>
-            <td><span class="svc-name">Immich</span><div class="svc-desc">Photo mgmt — 65GB, v2.7.5</div></td>
+            <td><span class="svc-name">Immich</span><div class="svc-desc">Photo mgmt — 65GB, 5,072 assets</div></td>
             <td><span class="svc-host">homelab</span></td>
             <td><span class="svc-host">immich.shadeh.dev</span></td>
             <td><span class="svc-host">Docker · CF Tunnel · Traefik</span></td>
             <td><span class="status live">live</span></td>
           </tr>
           <tr>
-            <td><span class="svc-name">Home Assistant</span><div class="svc-desc">Automation, Matter, GE Cync</div></td>
+            <td><span class="svc-name">Home Assistant</span><div class="svc-desc">Automation, Matter, Zigbee (pending)</div></td>
             <td><span class="svc-host">homelab</span></td>
             <td><span class="svc-host">ha.shadeh.dev</span></td>
             <td><span class="svc-host">Docker · host net · CF Tunnel</span></td>
             <td><span class="status live">live</span></td>
           </tr>
           <tr>
-            <td><span class="svc-name">Vaultwarden</span><div class="svc-desc">Self-hosted Bitwarden compat</div></td>
+            <td><span class="svc-name">Vaultwarden</span><div class="svc-desc">Self-hosted Bitwarden-compatible</div></td>
             <td><span class="svc-host">cloudlab</span></td>
-            <td><span class="svc-host">vault.sqlab.duckdns.org</span></td>
-            <td><span class="svc-host">Docker · NPM · Restic→B2</span></td>
+            <td><span class="svc-host">vault.shadeh.dev</span></td>
+            <td><span class="svc-host">Docker · CF Tunnel · Restic→B2</span></td>
             <td><span class="status live">live</span></td>
           </tr>
           <tr>
-            <td><span class="svc-name">Traefik v3</span><div class="svc-desc">Reverse proxy, v3.7.1</div></td>
-            <td><span class="svc-host">homelab</span></td>
+            <td><span class="svc-name">Actual Budget</span><div class="svc-desc">Local-first finance — data stays on node</div></td>
+            <td><span class="svc-host">cloudlab</span></td>
+            <td><span class="svc-host">budget.shadeh.dev</span></td>
+            <td><span class="svc-host">Docker · CF Tunnel</span></td>
+            <td><span class="status live">live</span></td>
+          </tr>
+          <tr>
+            <td><span class="svc-name">Traefik v3</span><div class="svc-desc">Reverse proxy — label-based routing</div></td>
+            <td><span class="svc-host">homelab + cloudlab</span></td>
             <td><span class="svc-host">internal</span></td>
             <td><span class="svc-host">Docker · CF DNS-01 · wildcard TLS</span></td>
             <td><span class="status live">live</span></td>
@@ -768,42 +919,28 @@
             <td><span class="status live">live</span></td>
           </tr>
           <tr>
-            <td><span class="svc-name">Uptime Kuma</span><div class="svc-desc">Service health monitoring</div></td>
+            <td><span class="svc-name">Uptime Kuma</span><div class="svc-desc">Endpoint health monitoring</div></td>
             <td><span class="svc-host">auxlab</span></td>
             <td><span class="svc-host">internal</span></td>
+            <td><span class="svc-host">Docker · Tailscale</span></td>
+            <td><span class="status live">live</span></td>
+          </tr>
+          <tr>
+            <td><span class="svc-name">CrowdSec</span><div class="svc-desc">Collaborative IPS + firewall bouncer</div></td>
+            <td><span class="svc-host">homelab + cloudlab</span></td>
+            <td><span class="svc-host">—</span></td>
             <td><span class="svc-host">Docker</span></td>
             <td><span class="status live">live</span></td>
           </tr>
           <tr>
-            <td><span class="svc-name">CrowdSec</span><div class="svc-desc">Collab IPS + firewall bouncer</div></td>
-            <td><span class="svc-host">cloudlab + homelab</span></td>
-            <td><span class="svc-host">—</span></td>
-            <td><span class="svc-host">Docker · sysctl ip_forward=1</span></td>
-            <td><span class="status live">live</span></td>
-          </tr>
-          <tr>
-            <td><span class="svc-name">OpenCloud</span><div class="svc-desc">File storage / Nextcloud successor</div></td>
-            <td><span class="svc-host">homelab</span></td>
-            <td><span class="svc-host">—</span></td>
-            <td><span class="svc-host">Docker</span></td>
-            <td><span class="status wip">deploying</span></td>
-          </tr>
-          <tr>
-            <td><span class="svc-name">Restic → B2</span><div class="svc-desc">Immich backup · 02:00 AST daily</div></td>
-            <td><span class="svc-host">homelab</span></td>
+            <td><span class="svc-name">Restic → B2</span><div class="svc-desc">Immich backup · 02:00 AST · Vaultwarden 00:00 UTC</div></td>
+            <td><span class="svc-host">homelab + cloudlab</span></td>
             <td><span class="svc-host">Backblaze B2</span></td>
-            <td><span class="svc-host">systemd timer · Telegram notify pending</span></td>
+            <td><span class="svc-host">systemd timer · Persistent=true</span></td>
             <td><span class="status wip">partial</span></td>
           </tr>
           <tr>
-            <td><span class="svc-name">shadeh.dev</span><div class="svc-desc">Public web presence · Astro</div></td>
-            <td><span class="svc-host">CF Pages</span></td>
-            <td><span class="svc-host">shadeh.dev</span></td>
-            <td><span class="svc-host">Astro · CF Pages · CF DNS</span></td>
-            <td><span class="status live">live</span></td>
-          </tr>
-          <tr>
-            <td><span class="svc-name">Frigate</span><div class="svc-desc">NVR + object detection</div></td>
+            <td><span class="svc-name">Frigate NVR</span><div class="svc-desc">Object detection, camera feeds</div></td>
             <td><span class="svc-host">prodesk</span></td>
             <td><span class="svc-host">—</span></td>
             <td><span class="svc-host">Proxmox VM</span></td>
@@ -813,7 +950,7 @@
             <td><span class="svc-name">Immich ML worker</span><div class="svc-desc">CLIP / face recognition</div></td>
             <td><span class="svc-host">optiplex</span></td>
             <td><span class="svc-host">—</span></td>
-            <td><span class="svc-host">Disabled until OptiPlex arrives</span></td>
+            <td><span class="svc-host">Disabled — pending hardware</span></td>
             <td><span class="status planned">pending hw</span></td>
           </tr>
         </tbody>
@@ -824,7 +961,7 @@
   <!-- NETWORK & SECURITY -->
   <div class="fade-in">
     <div class="section-head">
-      <h2>Network</h2>
+      <h2>Network &amp; Security</h2>
       <div class="section-line"></div>
     </div>
     <div class="panel">
@@ -832,17 +969,17 @@
         <span class="pill core">Tailscale mesh</span>
         <span class="pill core">CF Tunnel</span>
         <span class="pill core">CF Zero Trust</span>
-        <span class="pill">DNS-01 wildcard</span>
+        <span class="pill">DNS-01 wildcard TLS</span>
         <span class="pill">CGNAT bypass</span>
-        <span class="pill">No open ports</span>
+        <span class="pill">No open inbound ports</span>
       </div>
       <div class="tl-body" style="margin-bottom:1rem">
-        T&T CGNAT kills all inbound. Tailscale handles node-to-node mesh. Cloudflare Tunnel fronts all public services — zero firewall holes. GCP VPC is the only real perimeter for cloudlab (UFW is cosmetic there; Docker bypasses it).
+        T&amp;T CGNAT kills all inbound. Tailscale handles node-to-node mesh. Cloudflare Tunnel fronts all public services — zero firewall holes. GCP VPC is the real perimeter for cloudlab (UFW is cosmetic there; Docker bypasses iptables ordering).
       </div>
       <div class="warn-banner">
         <span class="warn-icon">⚠</span>
         <div class="warn-text">
-          <strong>Known issue:</strong> homelab dirty power recovery — Docker, Tailscale, SSH occasionally fail after unclean reboot. Fix pending: <code>After=network-online.target</code> on all three systemd units + enable <code>systemd-networkd-wait-online.service</code>.
+          <strong>Known issue:</strong> homelab dirty power recovery — Docker, Tailscale, SSH occasionally fail after unclean reboot. Fix pending: <code>After=network-online.target</code> on all three systemd units.
         </div>
       </div>
     </div>
@@ -855,15 +992,15 @@
       <div class="section-line"></div>
     </div>
     <div class="panel">
-      <div class="tl-body" style="margin-bottom: 1rem; font-family: var(--mono); font-size: 0.7rem; color: var(--teal); letter-spacing: 0.06em;">// IMMICH — 3-2-1 in progress</div>
+      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.68rem;color:var(--teal);letter-spacing:0.06em">// IMMICH — 3-2-1 in progress</div>
       <div class="chain" style="margin-bottom:1.2rem">
         <div class="chain-node source">homelab local</div>
         <div class="chain-arrow">→</div>
         <div class="chain-node dest">Restic → B2</div>
         <div class="chain-arrow">→</div>
-        <div class="chain-node" style="border-color:rgba(240,165,0,0.2);color:var(--amber)">homelab Restic target ⚠</div>
+        <div class="chain-node" style="border-color:rgba(240,165,0,0.2);color:var(--amber)">homelab target ⚠ pending</div>
       </div>
-      <div class="tl-body" style="margin-bottom: 1rem; font-family: var(--mono); font-size: 0.7rem; color: var(--teal); letter-spacing: 0.06em;">// VAULTWARDEN</div>
+      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.68rem;color:var(--teal);letter-spacing:0.06em">// VAULTWARDEN</div>
       <div class="chain" style="margin-bottom:1.2rem">
         <div class="chain-node source">cloudlab</div>
         <div class="chain-arrow">→</div>
@@ -874,7 +1011,7 @@
       <div class="warn-banner">
         <span class="warn-icon">⚠</span>
         <div class="warn-text">
-          <strong>Blocker:</strong> secondary Vaultwarden backup requires Tailscale SSH disabled on homelab + keypair auth on port 22. Two empty Immich Restic snapshots pending prune. Telegram notifications not yet wired.
+          <strong>Pending:</strong> Telegram notifications not yet wired for Immich or Vaultwarden backups. Two empty Immich Restic snapshots need pruning. Secondary cloudlab→homelab backup requires keypair SSH on port 22.
         </div>
       </div>
     </div>
@@ -892,57 +1029,51 @@
         <div class="tl-item done">
           <div class="tl-date">Late Apr 2026</div>
           <div class="tl-title">Multi-node foundation</div>
-          <div class="tl-body">cloudlab + auxlab on GCP. Tailscale mesh. Vaultwarden, Actual Budget, CrowdSec, Prometheus/Grafana, Uptime Kuma. NPM with DuckDNS DNS-01. Ansible repo scaffolded.</div>
+          <div class="tl-body">cloudlab + auxlab on GCP. Tailscale mesh. Vaultwarden, Actual Budget, CrowdSec, Prometheus/Grafana, Uptime Kuma. Ansible repo scaffolded.</div>
         </div>
 
         <div class="tl-item done">
           <div class="tl-date">Early May 2026</div>
           <div class="tl-title">Homelab rebuild — Debian 13 Trixie</div>
-          <div class="tl-body">Clean install. Docker CE, Dockge, UFW, CrowdSec, SSH hardening. Home Assistant deployed (<code>network_mode: host</code>). Matter server for GE Cync bulbs.</div>
+          <div class="tl-body">Clean install. Docker CE, Dockge, UFW, CrowdSec, SSH hardening. Home Assistant deployed (<code>network_mode: host</code>). Matter server for local mDNS device discovery.</div>
         </div>
 
         <div class="tl-item done">
           <div class="tl-date">May–Jun 2026</div>
           <div class="tl-title">Immich migration + Traefik v3</div>
-          <div class="tl-body">newprod → homelab. DB restored, 65GB media rsynced, asset count verified. Restic→B2 pipeline live at <code>/opt/restic/immich/backup.sh</code>, 02:00 AST. NPM nuked. Traefik v3.7.1. CF Tunnel for <code>immich.shadeh.dev</code> and <code>ha.shadeh.dev</code>.</div>
+          <div class="tl-body">newprod → homelab. DB restored, 65GB media rsynced, 5,072 assets verified. Restic→B2 live at <code>02:00 AST</code>. NPM nuked. Traefik v3.7.1 owns 80/443. CF Tunnel for all public subdomains.</div>
         </div>
 
         <div class="tl-item done">
           <div class="tl-date">Jun 2026</div>
           <div class="tl-title">shadeh.dev — public presence</div>
-          <div class="tl-body">Domain registered. CF Pages + Astro. Coming-soon page live with countdown. <code>shadeh.dev/homelab</code> this page.</div>
+          <div class="tl-body">Domain registered. Cloudflare Pages + Astro. Full site with pricing, demo pages, contact form, and SEO signals live.</div>
         </div>
 
         <div class="tl-item wip">
           <div class="tl-date">In flight</div>
-          <div class="tl-title">OpenCloud deployment</div>
-          <div class="tl-body">SSH session failed mid-script. Troubleshooting ongoing. Target: homelab Docker stack.</div>
-        </div>
-
-        <div class="tl-item planned">
-          <div class="tl-date">~06/21/2026</div>
           <div class="tl-title">Proxmox two-node cluster</div>
-          <div class="tl-body">OptiPlex 5070 SFF + ProDesk 600 G4 arrive. Full service migration. Immich ML worker re-enabled. HAOS on ProDesk. Wildcard <code>*.shadeh.dev</code> via DNS-01 scoped CF token. This reshapes every placement decision currently in flight.</div>
+          <div class="tl-body">OptiPlex 5070 + ProDesk 600 G4 arriving ~06/21. Full service migration. Immich ML worker re-enabled. HAOS on ProDesk. Frigate NVR planned.</div>
         </div>
 
         <div class="tl-item planned">
           <div class="tl-date">Post-cluster</div>
           <div class="tl-title">DIY hardware layer</div>
-          <div class="tl-body">5× LOLIN S3 Mini wall switches — AHT20 + display, ESPHome native API. Pi Pico 2W: rover motor control (PIO + micro-ROS) or USB HID macro pad. Y11 automotive Pi build gated on OBD-II compat test via Torque Pro.</div>
+          <div class="tl-body">5× LOLIN S3 Mini wall switches — AHT20 sensor, ESPHome native API. Pi Pico 2W for rover motor control (PIO + micro-ROS). ROS2/Nav2 rover build.</div>
         </div>
 
       </div>
     </div>
   </div>
 
-  <!-- STACK -->
+  <!-- FULL STACK -->
   <div class="fade-in">
     <div class="section-head">
       <h2>Full Stack</h2>
       <div class="section-line"></div>
     </div>
     <div class="panel">
-      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.68rem;color:var(--text-lt)">// core</div>
+      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.66rem;color:var(--text-lt)">// core</div>
       <div class="stack-pills" style="margin-bottom:1.2rem">
         <span class="pill core">Docker Compose</span>
         <span class="pill core">Traefik v3</span>
@@ -951,7 +1082,7 @@
         <span class="pill core">Restic</span>
         <span class="pill core">Backblaze B2</span>
       </div>
-      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.68rem;color:var(--text-lt)">// infra</div>
+      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.66rem;color:var(--text-lt)">// infra</div>
       <div class="stack-pills" style="margin-bottom:1.2rem">
         <span class="pill infra">GCP</span>
         <span class="pill infra">Cloudflare</span>
@@ -960,44 +1091,54 @@
         <span class="pill infra">Grafana</span>
         <span class="pill infra">Uptime Kuma</span>
         <span class="pill infra">systemd</span>
-        <span class="pill infra">UFW</span>
+        <span class="pill infra">Ansible</span>
       </div>
-      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.68rem;color:var(--text-lt)">// services</div>
+      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.66rem;color:var(--text-lt)">// services</div>
       <div class="stack-pills" style="margin-bottom:1.2rem">
         <span class="pill">Immich</span>
         <span class="pill">Home Assistant</span>
         <span class="pill">Vaultwarden</span>
-        <span class="pill">OpenCloud</span>
+        <span class="pill">Actual Budget</span>
         <span class="pill">Dockge</span>
         <span class="pill">Postgres</span>
         <span class="pill">ESPHome</span>
         <span class="pill">Matter</span>
       </div>
-      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.68rem;color:var(--text-lt)">// incoming</div>
+      <div class="tl-body" style="margin-bottom:0.8rem;font-family:var(--mono);font-size:0.66rem;color:var(--text-lt)">// incoming</div>
       <div class="stack-pills">
         <span class="pill incoming">Proxmox</span>
         <span class="pill incoming">Frigate</span>
         <span class="pill incoming">Zigbee</span>
-        <span class="pill incoming">Ansible</span>
         <span class="pill incoming">micro-ROS</span>
-        <span class="pill incoming">ROS2</span>
+        <span class="pill incoming">ROS2/Nav2</span>
       </div>
     </div>
   </div>
 
 </div>
 
+<!-- CTA -->
+<div class="cta-bar">
+  <div class="cta-inner">
+    <div class="cta-text">
+      <h3>Need someone who actually runs this stuff?</h3>
+      <p>Whether you need a custom website, a professional email setup, or someone to sort out your business infrastructure — built properly and handed over to you.</p>
+    </div>
+    <div class="cta-buttons">
+      <a href="https://shadeh.dev" class="btn-primary">Visit shadeh.dev →</a>
+      <a href="https://wa.me/18682847261" class="btn-secondary" target="_blank" rel="noopener">WhatsApp me</a>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="footer-left">
-    <a href="https://shadeh.dev">shadeh.dev</a> — infrastructure by <strong style="color:var(--text-mid)">Shad</strong> · Port of Spain, T&amp;T
+    <a href="https://shadeh.dev">shadeh.dev</a> — infrastructure by <strong style="color:var(--text-mid)">Shadeh</strong> · Port of Spain, T&amp;T
   </div>
-  <div class="footer-right" id="last-updated">
-    last updated: Jun 2026
-  </div>
+  <div class="footer-right" id="last-updated">last updated: Jun 2026</div>
 </footer>
 
 <script>
-  // Live clock AST (UTC-4)
   function updateClock() {
     const now = new Date();
     const ast = new Date(now.toLocaleString('en-US', { timeZone: 'America/Port_of_Spain' }));
